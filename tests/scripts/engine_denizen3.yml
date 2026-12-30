@@ -1,0 +1,28 @@
+# Проверка Denizen-команд телепорта/поворота/стрельбы, assign и тегов-модификаторов.
+engine_denizen3:
+  type: task
+  script:
+    - assign assigned:5
+    - narrate "assign=<assigned> nnum=<assigned.is_number> str=<assigned.as_string>"
+    - define now:<util.time.now>
+    - if <now> > 0:
+      - narrate "time-tag ok"
+    - define word:TeSt
+    - define low:<word.to_lowercase>
+    - define up:<word.to_uppercase>
+    - define num:3.6
+    - define neg:-4
+    - define rounded:<num.round>
+    - define absolute:<neg.abs>
+    - narrate "mods=<low> <up> <rounded> <absolute>"
+    - define z:summon("zombie", loc(0, 120, 0))
+    - rotate <z> 90 15
+    - narrate "rot=<z.location.yaw>:<z.location.pitch>"
+    - face <z> loc(10, 120, 0)
+    - teleport <z> loc(1, 121, 2)
+    - launch <z> 0 0.2 0
+    - shoot <z> arrow 1.0 0
+    - wait 1t
+    - kill <z>
+    - narrate "teleport-pos=<z.location.x>:<z.location.y>:<z.location.z>"
+    - narrate "denizen3 done"

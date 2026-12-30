@@ -1,0 +1,41 @@
+engine_main:
+  type: task
+  script:
+    - narrate "engine test start"
+    - define total:0
+    - foreach [1, 2, 3, 4] as:n:
+      - if <n> == 2:
+        - continue
+      - if <n> == 4:
+        - break
+      - define total:<total> + <n>
+    - narrate "loop total=<total>"
+    - run engine_helper 3 4 determine:got
+    - narrate "run result=<got>"
+    - run engine_helper/engine_pick 7 determine:inner
+    - narrate "inner=<inner>"
+    - run engine_helper/engine_pick 2 determine:inner2
+    - narrate "inner2=<inner2>"
+    - flag server test_counter:5
+    - flag server test_counter:++
+    - flag server test_counter
+    - narrate "server flag=<test_counter> global=<server.flag[test_counter]>"
+    - if <server.flag[test_counter]> == 6:
+      - narrate "flag condition ok"
+    - define counter:0
+    - while <counter> < 5:
+      - define counter:<counter> + 1
+      - if <counter> == 2:
+        - continue
+      - if <counter> == 4:
+        - break
+    - narrate "while counter=<counter>"
+    - repeat 3:
+      - narrate "repeat"
+    - chance 100%:
+      - narrate "chance ok"
+    - narrate "args <args> first <arg1>"
+    - define calc:int(<arg1>) * 2 + 1
+    - narrate "calc=<calc>"
+    - run_script engine_callee "D1" "D2"
+    - determine "done"

@@ -1,0 +1,5 @@
+# Стендовый глиф: символ \uE000 из текстуры font/example.png.
+feature_icon:
+  texture: font/example.png
+  ascent: 8
+  height: 8

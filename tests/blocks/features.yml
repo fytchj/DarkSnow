@@ -1,0 +1,8 @@
+# Стендовый кастомный блок (note_block, состояние в PDC чанка).
+feature_ore:
+  display-name: "<aqua>Feature Ore</aqua>"
+  hardness: 1.5
+  drop: self
+  drop-amount: 1
+  actions:
+    - "[actionbar] <aqua>Feature ore touched.</aqua>"

@@ -1,0 +1,38 @@
+function add_twice(a, b):
+    return a + b * 2
+
+function first_over(limit):
+    for value in [1, 4, 9, 12]:
+        if value > limit:
+            return value
+    return 0
+
+function no_return():
+    set unused = 1
+
+let r = call add_twice(3, 4)
+say "call-result ${r}"
+let f = call first_over(5)
+say "first-over ${f}"
+let n = call no_return()
+say "no-return ${n == null}"
+set sum = 0
+for i in [1, 2, 3, 4, 5]:
+    if i == 2:
+        continue
+    if i == 5:
+        break
+    sum += i
+say "ds-loop ${sum}"
+let t = 10
+t /= 2
+t -= 1
+t *= 3
+say "compound ${t}"
+say "neg ${-5 + 2} not ${not false and 1 < 2}"
+set words = split("a,b,c", ",")
+say "join ${join(words, '-')} len ${len(words)}"
+run_script("engine_callee", "one", "two")
+run_script("engine_callee", ["x", "y"])
+wait 1
+say "engine ds done"

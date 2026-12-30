@@ -1,0 +1,9 @@
+engine_def:
+  type: task
+  script:
+    - determine x + y
+
+engine_echo:
+  type: task
+  script:
+    - determine "echo:<arg1>"

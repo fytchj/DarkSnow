@@ -1,0 +1,20 @@
+# Проверка мягких хуков ModelEngine и MythicMobs.
+# Без установленных плагинов все вызовы безопасно возвращают false / "" / 0 / null;
+# с установленными — отсутствующие модель/моб также дают нейтральный результат.
+let base = loc(0, 120, 0)
+let z = summon("zombie", base)
+say "hooks-entity ${z != null}"
+let spawned = mythic_spawn("definitely_missing_mob", base)
+say "mythic-spawn-missing ${spawned == null}"
+say "mythic-not ${mythic_is_mob(z)}"
+say "mythic-type-empty ${mythic_mob_type(z) == ''}"
+say "mythic-level-zero ${mythic_level(z) == 0}"
+say "mythic-skill-false ${mythic_skill(z, 'definitely_missing_skill')}"
+say "mythic-despawn-false ${mythic_despawn(z)}"
+say "model-exists-false ${model_exists(z, 'definitely_missing_model')}"
+say "model-spawn-false ${model_spawn(z, 'definitely_missing_model')}"
+say "model-animate-false ${model_animate(z, 'definitely_missing_model', 'idle')}"
+say "model-stop-false ${model_stop(z, 'definitely_missing_model')}"
+say "model-remove-false ${model_remove(z)}"
+kill(z)
+say "hooks done"

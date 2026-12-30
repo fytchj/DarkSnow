@@ -1,0 +1,64 @@
+# Стендовые предметы для проверки Oraxen/Nexo-совместимых компонентов и рецептов.
+feature_ruby:
+  material: EMERALD
+  display-name: "<aqua>Feature Ruby</aqua>"
+  rarity: RARE
+  max-stack-size: 16
+  glint: true
+  fire-resistant: true
+  custom-model-data: 3001
+  custom-model-data-floats: [1.5]
+  custom-model-data-strings: [feature]
+  custom-model-data-flags: [true]
+  enchantable: 5
+  recipes:
+    craft:
+      type: shaped
+      shape:
+        - " B "
+        - "BBB"
+        - " B "
+      ingredients:
+        B: feature_berry
+      amount: 2
+    smelt:
+      type: furnace
+      input: feature_ruby
+      experience: 0.5
+      cook-time: 100
+
+feature_berry:
+  material: SWEET_BERRIES
+  display-name: "<aqua>Feature Berry</aqua>"
+  durability: 50
+  food:
+    nutrition: 6
+    saturation: 8.0
+    can-always-eat: true
+    use-cooldown: 1.5
+  recipes:
+    mix:
+      type: shapeless
+      ingredients:
+        - minecraft:sweet_berries
+        - minecraft:glowstone_dust
+      amount: 1
+
+feature_helm:
+  material: NETHERITE_HELMET
+  display-name: "<aqua>Feature Helm</aqua>"
+  tooltip-style: "minecraft:bundle"
+  trim:
+    pattern: spire
+    material: amethyst
+  equipment:
+    slot: HEAD
+  armor:
+    defense: 5
+    toughness: 4
+    durability: 500
+
+feature_head:
+  material: PLAYER_HEAD
+  display-name: "<aqua>Feature Head</aqua>"
+  skull-owner: Notch

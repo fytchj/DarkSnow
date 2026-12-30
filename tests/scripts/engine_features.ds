@@ -1,0 +1,13 @@
+# Стенд проверки Oraxen-механик: кастомные блоки, глифы, GUI-API.
+# Запуск: /ds run engine_features (на сервере с tests/*, скопированными в plugins/DarkSnow/)
+set loc = loc(0, 79, 5)
+set_custom_block(loc, "feature_ore")
+say "block-id=${custom_block_id(loc)} type=${block_type(loc)}"
+set_block(loc, 'air', false)
+say "cleared=${custom_block_id(loc)}"
+say "glyph=${glyph('feature_icon')}"
+if player != null:
+    say "gui-open=${open_gui(player, 'feature_menu')}"
+    wait 10
+    close_gui(player)
+say "engine features done"

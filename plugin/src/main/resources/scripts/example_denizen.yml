@@ -1,0 +1,21 @@
+# Пример нативного Denizen-скрипта (YAML), компилируемого в DarkScript AST.
+# Запуск: /ds run example_denizen
+# События работают глобально для всех игроков (без привязки к предмету).
+example_denizen:
+  type: task
+  script:
+    - narrate "Denizen YAML: привет, <player.name>!"
+    - define souls:<player.flag[souls]>
+    - if <souls> < 10:
+      - narrate "Душ пока мало: <souls>"
+    - else if <souls> < 30:
+      - narrate "Души растут: <souls>"
+    - else:
+      - narrate "Сила душ велика: <souls>"
+    - foreach [1, 2, 3] as:n:
+      - narrate "Шаг <n>"
+    - wait 10t
+    - narrate "Готово."
+  events:
+    player breaks block:
+      - narrate "Блок разрушен: <event.block_type>"

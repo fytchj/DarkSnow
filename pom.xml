@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.fytchj</groupId>
+    <artifactId>darksnow-parent</artifactId>
+    <version>1.2.0</version>
+    <packaging>pom</packaging>
+
+    <name>DarkSnow</name>
+    <description>Oraxen/Nexo replacement with the built-in DarkScript engine</description>
+
+    <modules>
+        <module>api</module>
+        <module>core</module>
+        <module>plugin</module>
+    </modules>
+
+    <properties>
+        <!-- JDK 25: используйте release, а не source/target -->
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!--
+        Purpur публикует API как сборки: 26.3.build.NNNN-stable.
+        Сервер реализует API 26.3-R0.1-SNAPSHOT, сборка 2662 — последняя stable для 26.3.
+        -->
+        <purpur.api.version>26.3.build.2662-stable</purpur.api.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>purpur</id>
+            <name>Purpur Maven Repo</name>
+            <url>https://repo.purpurmc.org/snapshots</url>
+        </repository>
+    </repositories>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Purpur API (включает Paper/Spigot/Bukkit) -->
+            <dependency>
+                <groupId>org.purpurmc.purpur</groupId>
+                <artifactId>purpur-api</artifactId>
+                <version>${purpur.api.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- Внутренние модули -->
+            <dependency>
+                <groupId>io.fytchj</groupId>
+                <artifactId>darksnow-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.fytchj</groupId>
+                <artifactId>darksnow-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.14.0</version>
+                    <configuration>
+                        <release>${maven.compiler.release}</release>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>3.4.0</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <version>3.6.0</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.5.4</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <profiles>
+        <!--
+        denizen-hook собирается только по запросу:
+            mvn -Pdenizen clean package
+        На этапе 0 модуль пустой, его наполнение — этап 4.
+        -->
+        <profile>
+            <id>denizen</id>
+            <modules>
+                <module>denizen-hook</module>
+            </modules>
+        </profile>
+    </profiles>
+
+</project>

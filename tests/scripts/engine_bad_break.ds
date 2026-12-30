@@ -1,0 +1,4 @@
+function f():
+    break
+call f()
+say "bad-break continued"

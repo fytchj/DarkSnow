@@ -1,0 +1,44 @@
+# DarkSnow messages (MiniMessage)
+prefix: "<gray>[<aqua>DarkSnow</aqua>]</gray> "
+
+command:
+  no-permission: "<red>You do not have permission to do that.</red>"
+  player-only: "<red>This command can only be used by a player.</red>"
+  unknown-subcommand: "<red>Unknown subcommand <white>{input}</white>.</red>"
+  usage-header: "<gray>DarkSnow commands:</gray>"
+  usage-give: "<white>/ds give <player> <item-id> [amount]</white> <dark_gray>— give an item</dark_gray>"
+  usage-open: "<white>/ds open <player> <gui-id></white> <dark_gray>— open a custom GUI</dark_gray>"
+  gui-not-found: "<red>GUI <white>{id}</white> was not found.</red>"
+  open-success: "<green>Opened GUI <white>{gui}</white> for <white>{player}</white>.</green>"
+  usage-run: "<white>/ds run <script> [args...]</white> <dark_gray>— run a DarkScript</dark_gray>"
+  usage-reload: "<white>/ds reload</white> <dark_gray>— reload configs, items and pack</dark_gray>"
+  usage-pack: "<white>/ds pack</white> <dark_gray>— rebuild the pack and resend it</dark_gray>"
+  usage-bench: "<white>/ds bench [iterations]</white> <dark_gray>— parse/execution benchmark</dark_gray>"
+  player-not-found: "<red>Player <white>{player}</white> was not found.</red>"
+  unknown-item: "<red>Item <white>{id}</white> was not found.</red>"
+  invalid-amount: "<red>Invalid amount: <white>{amount}</white>.</red>"
+  give-success-sender: "<green>Gave <white>{amount}x {item}</white> to <white>{player}</white>.</green>"
+  give-success-target: "<green>Received <white>{amount}x {item}</white>.</green>"
+  give-inventory-full: "<yellow>Inventory is full, the item was dropped on the ground.</yellow>"
+  reload-success: "<green>Configs and items reloaded.</green> <gray>The resource pack will rebuild in the background if changed.</gray>"
+  pack-building: "<gray>Resource pack build started in the background…</gray>"
+  pack-success: "<green>Resource pack built.</green> <gray>URL: <white>{url}</white>, SHA-1: <white>{hash}</white></gray>"
+  pack-unchanged: "<green>Resource pack is up to date, no rebuild needed.</green> <gray>URL: <white>{url}</white>, SHA-1: <white>{hash}</white></gray>"
+  pack-unavailable: "<red>The resource pack is not built or hosting is disabled.</red>"
+  script-not-found: "<red>Script <white>{script}</white> was not found.</red>"
+  script-no-entry: "<red>Script <white>{script}</white> has no main body to run.</red>"
+  run-started: "<gray>Started script <white>{script}</white>.</gray>"
+  bench-running: "<gray>Benchmark: <white>{iterations}</white> iterations…</gray>"
+  bench-result: "<gray>Benchmark:</gray> <white>{result}</white>"
+
+ability:
+  no-target: "<red>No target in sight.</red>"
+  cooldown: "<gray>Cooldown: <white>{time} s</white></gray>"
+
+resource-pack:
+  prompt: "<gold>Install the DarkSnow resource pack to see custom items.</gold>"
+  declined: "<red>You declined the DarkSnow resource pack — custom items may look wrong.</red>"
+  failed: "<red>The DarkSnow resource pack failed to download.</red>"
+
+item:
+  not-dark-snow: "<red>This item does not belong to DarkSnow.</red>"

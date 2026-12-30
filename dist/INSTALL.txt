@@ -1,0 +1,24 @@
+Install from dist:
+  unzip DarkSnow-1.2.0.zip into plugins/
+  (remove any old DarkSnowClient-*.jar first)
+
+Keep these on the server:
+  plugins/DarkSnow-1.2.0.jar
+
+Rebuild:
+  mvn clean package -DskipTests
+
+Test stand:
+  /home/lib0014/Minecraft--testing-servers/DarkSnow (Purpur 26.3)
+  RCON: 127.0.0.1:25575, password in server.properties (rcon.password)
+  helper: /tmp/opencode/rconlib.py (rconlib.connect/run)
+
+Run scripts on the stand:
+  cp tests/scripts/* plugins/DarkSnow/scripts/
+  cp tests/items/*.yml plugins/DarkSnow/items/
+  cp tests/blocks/*.yml plugins/DarkSnow/blocks/
+  cp tests/furniture/*.yml plugins/DarkSnow/furniture/
+  cp tests/glyphs/*.yml plugins/DarkSnow/glyphs/
+  cp tests/guis/*.yml plugins/DarkSnow/guis/
+  then in RCON: ds reload, ds run <script>
+  expected output in tests/README.md

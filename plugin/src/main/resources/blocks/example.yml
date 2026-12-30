@@ -1,0 +1,22 @@
+# Пример кастомного блока DarkSnow (Oraxen-совместимый синтаксис).
+#
+# Блок реализован на note_block: id блока хранится в PDC чанка, поэтому
+# состояние note_block можно менять без потери блоков. Текстура:
+# plugins/DarkSnow/pack/textures/block/<id>.png (16x16).
+#
+# Поставить: правым кликом предметом блока (например, /ds give <player> frost_ore 1)
+# или из скрипта: set_custom_block(<location>, "frost_ore")
+
+frost_ore:
+  display-name: "<aqua>Морозная руда</aqua>"
+  lore:
+    - "<gray>Покрыта вечной мерзлотой.</gray>"
+  hardness: 1.5
+  # self — дропает этот же блок, none — ничего, либо id предмета/блока
+  drop: self
+  drop-amount: 1
+  # Необязательные пути к моделям, по умолчанию darksnow:<id> и darksnow:block/<id>
+  # item-model: "darksnow:frost_ore"
+  # model: "darksnow:block/frost_ore"
+  actions:
+    - "[sound] block.stone.place 0.8 1.2"

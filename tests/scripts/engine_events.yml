@@ -1,0 +1,55 @@
+# Проверка компиляции глобальных событий Denizen YAML (события не запускаются
+# до наступления реального события; обработчики должны компилироваться без
+# предупреждений "Unknown event").
+engine_events:
+  type: task
+  events:
+    player joins:
+      - narrate "event join <player.name>"
+    player quits:
+      - narrate "event quit <player.name>"
+    player moves:
+      - narrate "event move"
+    player chats:
+      - narrate "event chat <context.message>"
+    player drops item:
+      - narrate "event drop"
+    player pickups item:
+      - narrate "event pickup"
+    player clicks inventory:
+      - narrate "event click"
+    player opens inventory:
+      - narrate "event open"
+    player breaks block:
+      - narrate "event break <context.block_type>"
+    player places block:
+      - narrate "event place <context.block_type>"
+    player attacks:
+      - narrate "event attack"
+    player is damaged:
+      - narrate "event damaged"
+    entity damaged:
+      - narrate "event entity damaged"
+    entity dies:
+      - narrate "event entity death"
+    entity spawns:
+      - narrate "event entity spawn"
+    player dies:
+      - narrate "event death"
+    player kills entity:
+      - narrate "event kill"
+    player respawns:
+      - narrate "event respawn"
+    projectile hits:
+      - narrate "event projectile"
+    weather changes:
+      - narrate "event weather"
+    time changes:
+      - narrate "event time"
+    inventory clicked:
+      - narrate "event inventory"
+    server tick:
+      - if <server.tps> < 0:
+        - narrate "impossible"
+  script:
+    - narrate "events script loaded"

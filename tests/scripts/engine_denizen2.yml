@@ -1,0 +1,61 @@
+# Проверка доработанного компилятора Denizen YAML: карты, foreach по карте,
+# choose, repeat from/as, remove, adjust, world-команды, flag expire, waituntil.
+engine_denizen2:
+  type: task
+  script:
+    - define total:0
+    - definemap scores a:1 b:2
+    - foreach <scores> as:val key:k:
+      - define total:<total> + <val>
+      - if <k> == "a":
+        - narrate "foreach a=<val> idx=<loop_index>"
+      - else:
+        - narrate "foreach b=<val> idx=<loop_index>"
+    - define mapsize:len(scores)
+    - narrate "map total=<total> a=<scores[a]> size=<mapsize>"
+    - definemap cfg:
+        title: demo
+        power: 7
+    - narrate "cfg=<cfg[title]>:<cfg[power]>"
+    - choose 2:
+      - case 1:
+        - narrate "choose one"
+      - case 2:
+        - narrate "choose two"
+      - default:
+        - narrate "choose other"
+    - choose 9:
+      - case 1:
+        - narrate "choose wrong"
+      - default:
+        - narrate "choose default"
+    - define rep:0
+    - repeat 3 from:4 as:i:
+      - define rep:<rep> + <i>
+    - narrate "repeat-from=<rep>"
+    - define gone:1
+    - define gone:remove
+    - define gone:2
+    - narrate "gone=<gone>"
+    - define z:summon("zombie", loc(0, 120, 0))
+    - adjust <z> health:10 max_health:40 glowing:true fire:20
+    - narrate "adjust hp=<z.health> max=<z.max_health> glow=<z.glowing>"
+    - kill <z>
+    - time set 1000
+    - define t:<world.time>
+    - weather clear
+    - define w:<world.weather>
+    - narrate "world-time=<t> weather=<w>"
+    - gamerule doDaylightCycle false
+    - gamerule doDaylightCycle true
+    - define suffix:flag
+    - flag server exp_flag:5 expire:1s
+    - flag server exp_nested:9
+    - narrate "flag now=<server.flag[exp_flag=0]> exists=<server.has_flag[exp_flag]> tag=<server.flag[exp_nested=0]> nested=<server.flag[exp_<suffix>=0]>"
+    - wait 25t
+    - narrate "flag later=<server.flag[exp_flag=0]> exists=<server.has_flag[exp_flag]>"
+    - waituntil <total> >= 0 rate:1t max:1t
+    - narrate "waituntil ok"
+    - waituntil <total> < 0 rate:1t max:2t
+    - narrate "waituntil timeout ok"
+    - narrate "denizen2 done"

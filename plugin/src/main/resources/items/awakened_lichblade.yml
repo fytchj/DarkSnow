@@ -1,0 +1,69 @@
+# Ледяная Скорбь (Frostmourne) — тестовый предмет этапа 2/3.
+# Модель и текстуры: test-assets/ -> pack/models/item + pack/textures/item.
+awakened_lichblade:
+  material: NETHERITE_SWORD
+  display-name: "<gradient:#e0f2fe:#38bdf8:#1e3a8a><bold>Ледяная Скорбь</bold></gradient>"
+  lore:
+    - "<gray>Рунический клинок Короля-лича.</gray>"
+    - "<gray>Пьёт души и обращает врагов в прах.</gray>"
+    - ""
+    - "<#38bdf8>ПКМ</#38bdf8> <dark_gray>— Жнец душ</dark_gray>"
+    - "<#38bdf8>Shift + ПКМ</#38bdf8> <dark_gray>— Некротическая чума</dark_gray>"
+    - "<#38bdf8>F (смена руки)</#38bdf8> <dark_gray>— Неумолимая зима</dark_gray>"
+    - "<#38bdf8>Shift + F</#38bdf8> <dark_gray>— Ярость Ледяной Скорби (10 душ)</dark_gray>"
+    - "<dark_gray>Удары: похищение жизни и сбор душ.</dark_gray>"
+    - "<dark_gray>Убийство: Жатва душ. Урон: шанс Леденящего холода.</dark_gray>"
+  item-model: "darksnow:awakened_lichblade"
+  custom-model-data: 1300
+  unbreakable: true
+  enchantments:
+    sharpness: 7
+    unbreaking: 5
+    fire_aspect: 2
+  flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_UNBREAKABLE
+  attributes:
+    attack_damage: 12.0
+    attack_speed: -2.4
+  script: awakened_lichblade
+  abilities:
+    frostmourne_hungers:
+      trigger: on_item_hit_entity
+      function: passive_frostmourne_hungers
+    soul_reaper:
+      trigger: on_item_right_click
+      function: ability_soul_reaper
+      cooldown: 8s
+      require-target: true
+      placeholders:
+        damage: 4
+        delayed_damage: 10
+    necrotic_plague:
+      trigger: on_item_sneak_right_click
+      function: ability_necrotic_plague
+      cooldown: 12s
+      require-target: true
+      placeholders:
+        damage: 3
+    remorseless_winter:
+      trigger: on_player_swap_hand
+      function: ability_remorseless_winter
+      cooldown: 18s
+      placeholders:
+        damage: 1.5
+    hungering_cold:
+      trigger: on_player_damaged
+      function: ability_hungering_cold
+      placeholders:
+        chance: 35
+    harvest_soul:
+      trigger: on_player_kill
+      function: passive_harvest_soul
+    fury_of_frostmourne:
+      trigger: on_player_sneak_swap_hand
+      function: ability_fury_of_frostmourne
+      cooldown: 60s
+      placeholders:
+        souls_required: 10
+        damage: 8

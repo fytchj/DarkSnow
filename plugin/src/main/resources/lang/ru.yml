@@ -1,0 +1,44 @@
+# Сообщения DarkSnow (MiniMessage)
+prefix: "<gray>[<aqua>DarkSnow</aqua>]</gray> "
+
+command:
+  no-permission: "<red>Недостаточно прав.</red>"
+  player-only: "<red>Команда доступна только игроку.</red>"
+  unknown-subcommand: "<red>Неизвестная подкоманда <white>{input}</white>.</red>"
+  usage-header: "<gray>Команды DarkSnow:</gray>"
+  usage-give: "<white>/ds give <player> <item-id> [amount]</white> <dark_gray>— выдать предмет</dark_gray>"
+  usage-open: "<white>/ds open <player> <gui-id></white> <dark_gray>— открыть кастомный GUI</dark_gray>"
+  gui-not-found: "<red>GUI <white>{id}</white> не найден.</red>"
+  open-success: "<green>Открыт GUI <white>{gui}</white> для <white>{player}</white>.</green>"
+  usage-run: "<white>/ds run <script> [args...]</white> <dark_gray>— выполнить скрипт DarkScript</dark_gray>"
+  usage-reload: "<white>/ds reload</white> <dark_gray>— перечитать конфиги, предметы и пак</dark_gray>"
+  usage-pack: "<white>/ds pack</white> <dark_gray>— пересобрать пак и отправить игрокам</dark_gray>"
+  usage-bench: "<white>/ds bench [iterations]</white> <dark_gray>— бенчмарк парсинга и выполнения</dark_gray>"
+  player-not-found: "<red>Игрок <white>{player}</white> не найден.</red>"
+  unknown-item: "<red>Предмет <white>{id}</white> не найден.</red>"
+  invalid-amount: "<red>Некорректное количество: <white>{amount}</white>.</red>"
+  give-success-sender: "<green>Выдано <white>{amount}x {item}</white> игроку <white>{player}</white>.</green>"
+  give-success-target: "<green>Получено <white>{amount}x {item}</white>.</green>"
+  give-inventory-full: "<yellow>Инвентарь полон, предмет выброшен на землю.</yellow>"
+  reload-success: "<green>Конфигурация и предметы перезагружены.</green> <gray>Ресурспак при изменении пересоберётся в фоне.</gray>"
+  pack-building: "<gray>Сборка ресурспака запущена в фоне…</gray>"
+  pack-success: "<green>Ресурспак собран.</green> <gray>URL: <white>{url}</white>, SHA-1: <white>{hash}</white></gray>"
+  pack-unchanged: "<green>Ресурспак уже актуален, пересборка не нужна.</green> <gray>URL: <white>{url}</white>, SHA-1: <white>{hash}</white></gray>"
+  pack-unavailable: "<red>Ресурспак не собран или раздача отключена.</red>"
+  script-not-found: "<red>Скрипт <white>{script}</white> не найден.</red>"
+  script-no-entry: "<red>У скрипта <white>{script}</white> нет основной части для запуска.</red>"
+  run-started: "<gray>Запущен скрипт <white>{script}</white>.</gray>"
+  bench-running: "<gray>Бенчмарк: <white>{iterations}</white> итераций…</gray>"
+  bench-result: "<gray>Бенчмарк:</gray> <white>{result}</white>"
+
+ability:
+  no-target: "<red>Нет цели в зоне видимости.</red>"
+  cooldown: "<gray>Перезарядка: <white>{time} с</white></gray>"
+
+resource-pack:
+  prompt: "<gold>Установите ресурспак DarkSnow, чтобы видеть кастомные предметы.</gold>"
+  declined: "<red>Вы отклонили ресурспак DarkSnow — кастомные предметы могут отображаться некорректно.</red>"
+  failed: "<red>Не удалось загрузить ресурспак DarkSnow.</red>"
+
+item:
+  not-dark-snow: "<red>Этот предмет не принадлежит DarkSnow.</red>"

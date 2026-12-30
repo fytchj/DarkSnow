@@ -1,0 +1,6 @@
+say "missing=${run_script('does_not_exist')}"
+function f():
+    for i in [1, 2]:
+        break
+    say "ds function loop break ok"
+call f()

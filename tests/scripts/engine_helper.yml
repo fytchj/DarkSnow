@@ -1,0 +1,16 @@
+engine_helper:
+  type: task
+  script:
+    - define a:<arg1>
+    - define b:<arg2>
+    - wait 1t
+    - determine <a> * 10 + <b>
+
+engine_pick:
+  type: task
+  script:
+    - define x:<arg1>
+    - if <x> > 5:
+      - determine "big:<x>"
+    - else:
+      - determine "small:<x>"

@@ -1,0 +1,32 @@
+# Пример кастомной мебели DarkSnow (Oraxen-совместимый синтаксис).
+#
+# Мебель — это ItemDisplay + Interaction. Текстура:
+# plugins/DarkSnow/pack/textures/furniture/<id>.png (или textures/item/<id>.png).
+# Установка: взять предмет /ds give <player> frost_chair 1 и поставить ПКМ.
+# ПКМ по мебели — действия/GUI/сидение, Shift+ПКМ или удар — убрать в предмет.
+
+frost_chair:
+  material: PAPER
+  display-name: "<aqua>Морозный трон</aqua>"
+  lore:
+    - "<gray>Сделан изо льда.</gray>"
+    - "<dark_gray>ПКМ — сесть</dark_gray>"
+  # item-model: "darksnow:frost_chair"
+  hitbox:
+    width: 0.8
+    height: 1.0
+  sit: true
+  seat-height: 0.55
+  transform: fixed
+  actions:
+    - "[actionbar] <aqua>Вы прикоснулись к трону.</aqua>"
+
+frost_table:
+  material: PAPER
+  display-name: "<aqua>Морозный стол</aqua>"
+  # Открывает GUI при ПКМ (файл guis/example.yml)
+  gui: example_menu
+  hitbox:
+    width: 1.6
+    height: 0.9
+  sit: false

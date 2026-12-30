@@ -1,0 +1,13 @@
+# Проверка процедур (proc/determine), аргументов argN/args и вложенных тегов.
+type: task
+procedures:
+  addpair:
+    - determine <arg1> + <arg2>
+  label_of:
+    - define joined:<args>
+    - determine "got:<arg1>:<arg2>"
+script:
+  - proc addpair 3 4 determine:res
+  - narrate "proc result=<res>"
+  - proc label_of alpha beta determine:label
+  - narrate "proc label=<label> args=<args> arg1=<arg1>"

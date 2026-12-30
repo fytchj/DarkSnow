@@ -1,0 +1,26 @@
+# Проверка новых Denizen-команд: random, flag-арифметика, foreach index.
+engine_denizen4:
+  type: task
+  script:
+    - define sum:0
+    - repeat 5 as:i:
+      - define sum:<sum> + <i>
+    - narrate "repeat-sum=<sum>"
+    - define idx:0
+    - foreach [10, 20, 30] as:v index:i:
+      - define idx:<idx> + <i>
+    - narrate "foreach-index-sum=<idx>"
+    - flag server denizen4:5
+    - flag server denizen4:+5
+    - narrate "flag-plus=<server.flag[denizen4=0]>"
+    - flag server denizen4:-3
+    - narrate "flag-minus=<server.flag[denizen4=0]>"
+    - flag server denizen4:remove
+    - narrate "flag-removed=<server.has_flag[denizen4]>"
+    - random:
+      - narrate "random-1"
+      - narrate "random-2"
+      - narrate "random-3"
+    - narrate "tick=<server.current_tick> online=<server.online_players_count>"
+    - narrate "world-entities=<world.entities.size> spawn-x=<world.spawn_location.x>"
+    - narrate "denizen4 done"

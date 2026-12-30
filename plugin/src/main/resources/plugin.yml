@@ -1,0 +1,34 @@
+name: DarkSnow
+version: '${project.version}'
+main: io.fytchj.darksnow.Main
+api-version: '26.3'
+authors: [ fytchj ]
+description: Oraxen/Nexo replacement with the built-in DarkScript engine
+load: POSTWORLD
+softdepend: [ PlaceholderAPI, ModelEngine, MythicMobs ]
+
+commands:
+  ds:
+    description: DarkSnow root command
+    usage: /ds <give|open|run|reload|pack|bench>
+    aliases: []
+
+permissions:
+  darksnow.command.give:
+    description: Allows /ds give
+    default: op
+  darksnow.command.open:
+    description: Allows /ds open
+    default: op
+  darksnow.command.run:
+    description: Allows /ds run
+    default: op
+  darksnow.command.reload:
+    description: Allows /ds reload
+    default: op
+  darksnow.command.pack:
+    description: Allows /ds pack
+    default: op
+  darksnow.command.bench:
+    description: Allows /ds bench
+    default: op

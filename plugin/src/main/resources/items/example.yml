@@ -1,0 +1,87 @@
+# Примеры предметов DarkSnow.
+#
+# id предмета — ключ верхнего уровня. Допустимы [a-z0-9_-].
+#
+# Чтобы у предмета появилась своя модель и текстура:
+#   1. положите иконку в plugins/DarkSnow/pack/textures/item/<id>.png (16x16)
+#   2. раскомментируйте item-model
+# Для брони дополнительно:
+#   3. положите текстуру в plugins/DarkSnow/pack/textures/entity/equipment/humanoid/<id>.png
+#   4. раскомментируйте equipment.model
+#
+# attributes и armor задают АБСОЛЮТНЫЕ значения: они заменяют ванильные
+# модификаторы предмета, а не прибавляются к ним.
+
+frost_blade:
+  material: DIAMOND_SWORD
+  display-name: "<gradient:#7dd3fc:#3b82f6>Ледяной клинок</gradient>"
+  lore:
+    - "<gray>Выкован из вечной мерзлоты.</gray>"
+    - "<dark_gray>Способность: <white>on_hit</white></dark_gray>"
+  custom-model-data: 1001
+  unbreakable: false
+  enchantments:
+    sharpness: 5
+    unbreaking: 3
+  flags:
+    - HIDE_ATTRIBUTES
+  attributes:
+    attack_damage: 9.5
+    attack_speed: -2.2
+  # item-model: "darksnow:frost_blade"
+  script: frost_blade
+
+frost_helmet:
+  material: NETHERITE_HELMET
+  display-name: "<gradient:#a5f3fc:#0ea5e9>Ледяной шлем</gradient>"
+  lore:
+    - "<gray>Дышит холодом.</gray>"
+  custom-model-data: 1101
+  equipment:
+    slot: HEAD
+    # model: "darksnow:frost_helmet"
+    damage-on-hurt: true
+  armor:
+    defense: 5
+    toughness: 4
+    knockback-resistance: 0.1
+    durability: 500
+  # item-model: "darksnow:frost_helmet"
+  script: frost_helmet
+
+# Пример Oraxen/Nexo-совместимых компонентов и рецептов (см. docs/yaml-schema.md).
+frost_berry:
+  material: SWEET_BERRIES
+  display-name: "<aqua>Морозная ягода</aqua>"
+  rarity: RARE
+  max-stack-size: 32
+  glint: true
+  fire-resistant: true
+  food:
+    nutrition: 6
+    saturation: 8.0
+    can-always-eat: true
+    use-cooldown: 1.5
+
+frost_ruby:
+  material: EMERALD
+  display-name: "<gradient:#a5f3fc:#3b82f6>Ледяной рубин</gradient>"
+  custom-model-data: 2001
+  custom-model-data-floats: [1.5]
+  custom-model-data-strings: [frost_ruby]
+  enchantable: 10
+  recipes:
+    from_berries:
+      type: shaped
+      shape:
+        - " B "
+        - "B B"
+        - " B "
+      ingredients:
+        B: frost_berry
+      amount: 1
+    smelt:
+      type: furnace
+      input: frost_berry
+      experience: 0.5
+      cook-time: 100

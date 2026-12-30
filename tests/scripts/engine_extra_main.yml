@@ -1,0 +1,9 @@
+engine_extra_main:
+  type: task
+  script:
+    - narrate "unknown tag <foo.bar> stays"
+    - narrate "event entity=<entity> damage=<context.damage>"
+    - run engine_defs 1 def:x:7 def:y:6 determine:sum
+    - narrate "def sum=<sum>"
+    - run engine_defs/engine_echo "hello" determine:echoed
+    - narrate "echoed=<echoed>"

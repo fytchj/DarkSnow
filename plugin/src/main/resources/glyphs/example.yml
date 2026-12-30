@@ -1,0 +1,11 @@
+# Пример кастомных глифов DarkSnow (кастомный шрифт).
+#
+# Текстура глифа: plugins/DarkSnow/pack/textures/font/<имя>.png
+# Игровой символ генерируется в private-use area (E000+), поэтому его не нужно
+# подбирать вручную. В любом тексте (названия предметов, лор, сообщения GUI,
+# actionbar, title, сообщения плагина) используйте :id: — например, :rarity_icon:.
+
+rarity_icon:
+  texture: font/example.png
+  ascent: 8
+  height: 8

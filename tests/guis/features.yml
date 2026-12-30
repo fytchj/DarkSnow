@@ -1,0 +1,28 @@
+# Стендовый GUI: [give]/[message]/[sound]/[close]/[open].
+feature_menu:
+  title: "<aqua>Feature Menu</aqua>"
+  rows: 3
+  fill:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    display-name: " "
+  slots:
+    11:
+      item: feature_ruby
+      actions:
+        - "[give] feature_ruby 1"
+        - "[message] <aqua>Ruby given.</aqua>"
+        - "[sound] entity.player.levelup 0.8 1.4"
+    13:
+      item: feature_ore
+      actions:
+        - "[give] feature_ore 1"
+        - "[actionbar] <aqua>Ore given.</aqua>"
+    15:
+      material: BARRIER
+      display-name: "<red>Close</red>"
+      actions:
+        - "[close]"
+    19:
+      item: feature_table
+      actions:
+        - "[open] feature_menu"

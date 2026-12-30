@@ -1,0 +1,75 @@
+# DarkSnow — основные настройки
+
+# Подробные логи загрузки предметов и генерации пака
+debug: false
+
+# Язык сообщений: ru или en (файлы в plugins/DarkSnow/lang/)
+language: ru
+
+resource-pack:
+  enabled: true
+
+  generation:
+    # Собирать zip из items/*.yml и pack/ при старте и /ds reload
+    enabled: true
+    # Путь относительно plugins/DarkSnow/
+    output: resourcepack.zip
+    # Resource pack format Minecraft 26.3. Меняется при обновлении сервера.
+    format: 97
+    description: "DarkSnow"
+
+  hosting:
+    # none       — пак только собирается, раздаёте вручную
+    # self-host  — встроенный HTTP-сервер
+    # external   — готовый URL (CDN, S3 и т.п.)
+    mode: none
+    host: 0.0.0.0
+    port: 8080
+    public-url: "http://127.0.0.1:8080"
+    external-url: ""
+
+  sending:
+    # Отправлять пак игрокам при входе
+    enabled: true
+    # Задержка после входа, тики
+    delay-ticks: 20
+    prompt: "<gold>Установите ресурспак DarkSnow, чтобы видеть кастомные предметы.</gold>"
+    force: false
+
+performance:
+  # Максимальное время выполнения одного скрипта, мс
+  script-timeout-ms: 50
+  # Размер кэша скомпилированных AST
+  ast-cache-size: 256
+
+# Мировые шейдеры Iris (на основе MIT-шаблона Glimmer).
+# При enabled: true файлы шейдеров встраиваются прямо в resourcepack.zip;
+# при enabled: false ресурспак собирается без шейдеров.
+shaders:
+  enabled: true
+  shadows: true
+  clouds: true
+  # Радиус теней в чанках (12 = 192 блока)
+  shadow-distance-chunks: 12
+  # 512/1024 — «low», 2048/4096 — качественнее и тяжелее
+  shadow-map-resolution: 1024
+  shadow-samples: 4
+  # Холодная, пониженная насыщенность в стиле Dark Souls 3
+  saturation: 0.7
+  contrast: 1.05
+  exposure: 35
+  godrays: 1
+  tint: "#d1e6ff"
+  tint-amount: 0.35
+  tint-lift: "#02040a"
+
+# Проверка лицензии/сети при запуске и /ds reload.
+# Сначала запрос на primary-url; если ответа нет — на fallback-url:
+#   altteam.ru ответил                    -> сервер работает нормально
+#   altteam.ru молчит, google.com ответил -> сеть есть, сервер недоступен
+#   оба молчат                            -> сеть отключена
+license-check:
+  enabled: true
+  primary-url: "https://altteam.ru/"
+  fallback-url: "https://www.google.com/"
+  timeout-ms: 3000

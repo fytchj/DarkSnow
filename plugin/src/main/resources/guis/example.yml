@@ -1,0 +1,36 @@
+# Пример GUI DarkSnow (Oraxen-совместимый синтаксис).
+#
+# Открыть: /ds open <player> example_menu, из скрипта open_gui(player, "example_menu")
+# или из мебели/блока через GUI-поле.
+
+example_menu:
+  title: "<gradient:#a5f3fc:#3b82f6>Морозное меню</gradient>"
+  rows: 3
+  fill:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    display-name: " "
+  slots:
+    11:
+      item: frost_blade
+      actions:
+        - "[give] frost_blade 1"
+        - "[message] <aqua>Получен Ледяной клинок!</aqua>"
+        - "[sound] entity.player.levelup 0.8 1.4"
+    13:
+      material: NOTE_BLOCK
+      display-name: "<aqua>Фрост-руда</aqua>"
+      lore:
+        - "<gray>ПКМ — получить блок.</gray>"
+      actions:
+        - "[give] frost_ore 1"
+        - "[actionbar] <aqua>Морозная руда выдана.</aqua>"
+    15:
+      material: BARRIER
+      display-name: "<red>Закрыть</red>"
+      actions:
+        - "[close]"
+    19-21:
+      item: frost_table
+      display-name: "<aqua>Морозный стол</aqua>"
+      actions:
+        - "[open] example_menu"

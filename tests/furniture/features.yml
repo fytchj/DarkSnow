@@ -1,0 +1,21 @@
+# Стендовая мебель (ItemDisplay + Interaction).
+feature_chair:
+  material: PAPER
+  display-name: "<aqua>Feature Chair</aqua>"
+  hitbox:
+    width: 0.8
+    height: 1.0
+  sit: true
+  seat-height: 0.55
+  transform: fixed
+  actions:
+    - "[actionbar] <aqua>Sit action.</aqua>"
+
+feature_table:
+  material: PAPER
+  display-name: "<aqua>Feature Table</aqua>"
+  gui: feature_menu
+  hitbox:
+    width: 1.2
+    height: 0.9
+  sit: false
