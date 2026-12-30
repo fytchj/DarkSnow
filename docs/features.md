@@ -106,13 +106,6 @@ DarkSnow — серверный плагин для Purpur/Paper 26.3 с соб�
 `talents/`, `shaders.yml`, `pack-output/`, `shaderpack-output/`, `data/`)
 автоматически убираются при запуске; `config.yml` дополняется новыми ключами.
 
-## Удалено в текущей версии
-
-- Клиентский мост DarkSnowClient и каналы модов (логика экранных шейдеров
-  оставлена комментарием в `ShaderEffects.java`).
-- Пользовательские костры/катсцена, система талантов, интеграция VRX Clans.
-- Отдельный `shaders.yml` и команды `/ds shader(s)`, `/ds talent`, `/ds campfire`.
-
 ## Ограничения
 
 - Denizen YAML не покрывает все возможности Denizen: нет world/entity/NPC-скриптов,
